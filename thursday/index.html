@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Amaly Camp | أمالي البرية</title>
+<title>Amaly Camp | موعد مع القمر العملاق</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Jost:wght@400;500;600;700&display=swap');
 
@@ -31,7 +31,7 @@ body.lang-en{font-family:'Jost',sans-serif}
 .switcher button.active{background:var(--dusk);border-color:var(--dusk);color:#fff}
 body.lang-en .switcher{justify-content:flex-start}
 
-.hero{position:relative;overflow:hidden;text-align:center;margin-bottom:22px;padding:38px 24px 74px;color:#fff6e0;
+.hero{position:relative;overflow:hidden;text-align:center;margin-bottom:22px;padding:168px 24px 74px;color:#fff6e0;
   background:
     radial-gradient(1.6px 1.6px at 18px 26px,#fff,transparent),
     radial-gradient(1.2px 1.2px at 70px 90px,#ffe9b0,transparent),
@@ -40,8 +40,13 @@ body.lang-en .switcher{justify-content:flex-start}
     linear-gradient(180deg,#171e3a 0%,#2f2f5a 55%,#6b4f6e 100%);
   background-size:140px 150px,170px 160px,200px 140px,230px 180px,100% 100%;
   border:1px solid #2f2f5a}
-.hero::before{content:"";position:absolute;width:64px;height:64px;border-radius:50%;top:26px;inset-inline-start:22px;
-  box-shadow:inset -16px 0 0 0 #fdeebb;transform:rotate(-20deg);filter:drop-shadow(0 0 14px rgba(253,238,187,.55))}
+.hero::before{content:"";position:absolute;width:118px;height:118px;border-radius:50%;top:30px;left:50%;transform:translateX(-50%);
+  background:
+    radial-gradient(circle at 62% 60%,rgba(190,150,80,.28) 0 9%,transparent 10%),
+    radial-gradient(circle at 38% 68%,rgba(190,150,80,.20) 0 6%,transparent 7%),
+    radial-gradient(circle at 66% 30%,rgba(190,150,80,.18) 0 5%,transparent 6%),
+    radial-gradient(circle at 34% 32%,#fffdf0 0%,#fdeebb 42%,#f1cf86 100%);
+  box-shadow:0 0 0 14px rgba(253,238,187,.10),0 0 0 32px rgba(253,238,187,.06),0 0 70px 20px rgba(253,238,187,.35)}
 .hero::after{content:"";position:absolute;width:140%;height:70px;border-radius:50% 50% 0 0;background:#241d38;
   left:-20%;bottom:-30px;box-shadow:0 -14px 0 -4px #3a2c48}
 .hero-content{position:relative;z-index:2}
@@ -98,7 +103,8 @@ footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
 
 @media(max-width:420px){
   .wrap{padding:18px 15px 50px}
-  .hero{padding:32px 18px 70px}
+  .hero{padding:150px 18px 70px}
+  .hero::before{width:104px;height:104px;top:26px}
   .hero h1{font-size:28px}
   .hero h1 span{font-size:16px}
   .lede{font-size:14px}
@@ -122,37 +128,22 @@ footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
 
   <div class="hero"><div class="hero-content">
     <div class="eyebrow">AMALY CAMP</div>
-    <h1>أمالي البرية<span>كشتة وسمرة</span></h1>
+    <h1>أمالي البرية<span>موعد مع القمر العملاق</span></h1>
     <p class="daytag">يوم الخميس</p>
-    <p class="lede">جاهزين لكشتة وسمرة تحت القمر والنجوم؟ 🌙✨<br>جلسات وأجواء ما تنسى، جهزوا نفسكم والباقي علينا!</p>
+    <p class="lede">جاهزين لموعد مع القمر العملاق؟ 🌙✨<br>كشتة وسمرة وأجواء ما تنسى، جهزوا نفسكم والباقي علينا!</p>
   </div></div>
 
-  <div class="quick-actions">
-    <a class="quick-btn" href="https://maps.app.goo.gl/1icqnGUTizbwrccr9" target="_blank" rel="noopener">📍 موقع التجمع</a>
+  <div class="quick-actions" style="grid-template-columns:1fr">
     <a class="quick-btn" href="https://maps.app.goo.gl/SLqce3gPj3UXoju39" target="_blank" rel="noopener">📍 موقع المخيم</a>
   </div>
 
   <section>
-    <div class="section-title"><h2>🚌 للمشتركين في الباص</h2><p>نقطة التجمع هي نقطة انطلاق الباص</p></div>
+    <div class="section-title"><h2>🏕️ التوجه إلى المخيم</h2><p>لا توجد نقطة تجمع، التوجه مباشرةً إلى مخيم أمالي</p></div>
     <div class="card">
-      <div class="card-header"><div class="card-icon">🚌</div><div><h3>مواعيد الباص</h3><p>يرجى الالتزام بموعد التجمع</p></div></div>
+      <div class="card-header"><div class="card-icon">🏕️</div><div><h3>مواعيد الليلة</h3><p>من البداية حتى النهاية</p></div></div>
       <ul class="schedule">
-        <li><span>التواجد في نقطة التجمع</span><span class="time">7:30 PM</span></li>
-        <li><span>انطلاق الباص</span><span class="time">8:00 PM</span></li>
-      </ul>
-      <div class="location-name">الياسمين – ثريز كافيه<span>Al Yasmin – Threes Café</span></div>
-      <a class="map-btn" href="https://maps.app.goo.gl/1icqnGUTizbwrccr9" target="_blank" rel="noopener">📍 فتح موقع التجمع</a>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-title"><h2>🚗 للقادمين بسياراتهم الخاصة</h2><p>يمكنكم التوجه مباشرةً إلى مخيم أمالي</p></div>
-    <div class="card">
-      <div class="card-header"><div class="card-icon">🏕️</div><div><h3>مواعيد الليلة</h3><p>من البداية حتى العودة</p></div></div>
-      <ul class="schedule">
-        <li><span>بداية البرنامج</span><span class="time">9:00 PM</span></li>
-        <li><span>نهاية البرنامج</span><span class="time">1:30 AM</span></li>
-        <li><span>انطلاق باص العودة</span><span class="time">2:00 AM</span></li>
+        <li><span>بداية البرنامج</span><span class="time">4:00 PM</span></li>
+        <li><span>نهاية البرنامج</span><span class="time">10:00 PM</span></li>
       </ul>
       <div class="location-name">مخيم أمالي<span>Amaly Camp</span></div>
       <a class="map-btn" href="https://maps.app.goo.gl/SLqce3gPj3UXoju39" target="_blank" rel="noopener">📍 فتح موقع المخيم</a>
@@ -174,7 +165,7 @@ footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
   <section>
     <div class="section-title"><h2>معلومات مهمة</h2><p>قبل وصولكم، نحتاج منكم معرفة التالي</p></div>
     <div class="card"><ul class="plain">
-      <li>للقادمين بسياراتهم الشخصية: يُسمح بدخول المخيم ابتداءً من الساعة 9:00 مساءً.</li>
+      <li>يُسمح بدخول المخيم ابتداءً من الساعة 4:00 عصرًا.</li>
       <li>العمر المسموح للدخول 6 سنوات فما فوق، ويلزم مرافقة أحد ذويهم لمن هم دون 18 سنة. الرحلة غير مناسبة للأطفال دون 6 سنوات.</li>
       <li>عند الوصول سيكون الدخول باسم صاحب الحجز.</li>
       <li>يتوفر في الموقع مزودو خدمات برسوم إضافية.</li>
@@ -205,37 +196,22 @@ footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
 
   <div class="hero"><div class="hero-content">
     <div class="eyebrow">AMALY CAMP</div>
-    <h1>Amaly Camp<span>Kashta &amp; Samra</span></h1>
+    <h1>Amaly Camp<span>A Date with the Supermoon</span></h1>
     <p class="daytag">Thursday</p>
-    <p class="lede">Ready for a night of camping and good company under the moon and stars? 🌙✨<br>Campfire, great vibes and unforgettable moments. Get ready — we've got the rest!</p>
+    <p class="lede">Ready for a date with the Supermoon? 🌙✨<br>Camping, good company and unforgettable moments. Get ready — we've got the rest!</p>
   </div></div>
 
-  <div class="quick-actions">
-    <a class="quick-btn" href="https://maps.app.goo.gl/1icqnGUTizbwrccr9" target="_blank" rel="noopener">📍 Meeting Point</a>
+  <div class="quick-actions" style="grid-template-columns:1fr">
     <a class="quick-btn" href="https://maps.app.goo.gl/SLqce3gPj3UXoju39" target="_blank" rel="noopener">📍 Camp Location</a>
   </div>
 
   <section>
-    <div class="section-title"><h2>🚌 For Bus Guests</h2><p>The meeting point is also the bus departure point</p></div>
+    <div class="section-title"><h2>🏕️ Head to the Camp</h2><p>No meeting point, head directly to Amaly Camp</p></div>
     <div class="card">
-      <div class="card-header"><div class="card-icon">🚌</div><div><h3>Bus Schedule</h3><p>Please arrive on time</p></div></div>
+      <div class="card-header"><div class="card-icon">🏕️</div><div><h3>Night Schedule</h3><p>From start to finish</p></div></div>
       <ul class="schedule">
-        <li><span>Arrival at meeting point</span><span class="time">7:30 PM</span></li>
-        <li><span>Bus departure</span><span class="time">8:00 PM</span></li>
-      </ul>
-      <div class="location-name">Al Yasmin – Threes Café<span>الياسمين – ثريز كافيه</span></div>
-      <a class="map-btn" href="https://maps.app.goo.gl/1icqnGUTizbwrccr9" target="_blank" rel="noopener">📍 Open Meeting Point</a>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-title"><h2>🚗 For Private Cars</h2><p>You may head directly to Amaly Camp</p></div>
-    <div class="card">
-      <div class="card-header"><div class="card-icon">🏕️</div><div><h3>Night Schedule</h3><p>From start to return</p></div></div>
-      <ul class="schedule">
-        <li><span>Program starts</span><span class="time">9:00 PM</span></li>
-        <li><span>Program ends</span><span class="time">1:30 AM</span></li>
-        <li><span>Return bus departure</span><span class="time">2:00 AM</span></li>
+        <li><span>Program starts</span><span class="time">4:00 PM</span></li>
+        <li><span>Program ends</span><span class="time">10:00 PM</span></li>
       </ul>
       <div class="location-name">Amaly Camp<span>مخيم أمالي</span></div>
       <a class="map-btn" href="https://maps.app.goo.gl/SLqce3gPj3UXoju39" target="_blank" rel="noopener">📍 Open Camp Location</a>
@@ -257,7 +233,7 @@ footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
   <section>
     <div class="section-title"><h2>Important Information</h2><p>A few things to know before you arrive</p></div>
     <div class="card"><ul class="plain">
-      <li>For guests arriving in private cars: entry to the camp is allowed from 9:00 PM.</li>
+      <li>Entry to the camp is allowed from 4:00 PM.</li>
       <li>Entry is allowed for guests aged 6 and above. Guests under 18 must be accompanied by a parent or guardian. The trip is not suitable for children under 6.</li>
       <li>Entry will be under the name of the booking holder.</li>
       <li>Additional services are available on site from service providers at extra cost.</li>
