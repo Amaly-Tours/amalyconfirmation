@@ -15,12 +15,17 @@
   --ink:#2b1a14;
   --line:#f3e1c2;
   --muted:#8a6a55;
+  --card:#fffdf8;
+  --time:#7a3d1d;
+  --tint1:#fff0cc;
+  --tint2:#fcdcb2;
+  --dusk-d:#130b07;
 }
 
 *{box-sizing:border-box}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--sand);color:var(--ink);font-family:'Tajawal',sans-serif;line-height:1.7}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:'Tajawal',sans-serif;line-height:1.7;transition:background .3s}
 body.lang-en{font-family:'Jost',sans-serif}
 body.lang-ar .t-en{display:none}
 body.lang-en .t-ar{display:none}
@@ -44,11 +49,11 @@ body.lang-en .switcher{justify-content:flex-start}
 .back.show{display:inline-flex}
 
 /* THANK-YOU STRIP (trip pages) */
-.thanks{display:none;text-align:center;margin-bottom:14px;padding:13px 16px;background:linear-gradient(135deg,#fff0cc,#fcdcb2);border:1px solid var(--line);font-size:14px;font-weight:700}
+.thanks{display:none;text-align:center;margin-bottom:14px;padding:13px 16px;background:linear-gradient(135deg,var(--tint1),var(--tint2));border:1px solid var(--line);font-size:14px;font-weight:700}
 .thanks.show{display:block}
 
 /* TRIP CARDS (home) */
-.trip-card{display:block;background:#fffdf8;border:1px solid var(--line);margin-bottom:12px;text-decoration:none;color:var(--ink);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.trip-card{display:block;background:var(--card);border:1px solid var(--line);margin-bottom:12px;text-decoration:none;color:var(--ink);overflow:hidden;transition:transform .2s,box-shadow .2s}
 .trip-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(46,26,18,.08)}
 .trip-top{display:block;height:8px}
 .trip-top.night{background:linear-gradient(90deg,#171e3a,#6b4f6e)}
@@ -118,11 +123,6 @@ body.lang-en .switcher{justify-content:flex-start}
 .hero.sunset h1 span{color:#6b3418}
 .hero.sunset .daytag{color:#6b3418}
 
-/* QUICK BUTTONS */
-.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}
-.quick-actions.single{grid-template-columns:1fr}
-.quick-btn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:10px;background:var(--dusk);color:#fff;text-decoration:none;font-size:14px;font-weight:500;border:1px solid var(--dusk);transition:transform .2s,background .2s}
-.quick-btn:hover{transform:translateY(-2px);background:#130b07}
 
 /* TITLES */
 .section-title{text-align:center;margin:0 0 16px}
@@ -130,7 +130,7 @@ body.lang-en .switcher{justify-content:flex-start}
 .section-title p{margin:3px 0 0;font-size:13px;color:var(--muted)}
 
 /* CARDS */
-.card{background:#fffdf8;border:1px solid var(--line);padding:22px 20px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);padding:22px 20px;margin-bottom:12px}
 .card-header{display:flex;align-items:center;gap:10px;margin-bottom:17px}
 .card-icon{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:var(--gold);font-size:18px;flex-shrink:0}
 .card-header h3{margin:0;font-size:16px;font-weight:800}
@@ -141,7 +141,7 @@ body.lang-en .switcher{justify-content:flex-start}
 .schedule li{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
 .schedule li:first-child{padding-top:0}
 .schedule li:last-child{border-bottom:none;padding-bottom:0}
-.schedule .time{color:#7a3d1d;font-weight:600;direction:ltr}
+.schedule .time{color:var(--time);font-weight:600;direction:ltr}
 
 /* LOCATION */
 .location-name{text-align:center;margin:17px 0 12px;font-size:14px;font-weight:700}
@@ -150,7 +150,7 @@ body.lang-en .switcher{justify-content:flex-start}
 
 /* EXPECTATIONS */
 .expectations{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.expect-card{background:#fffdf8;border:1px solid var(--line);padding:18px 12px;text-align:center}
+.expect-card{background:var(--card);border:1px solid var(--line);padding:18px 12px;text-align:center}
 .expect-card .emoji{display:block;font-size:22px;margin-bottom:5px}
 .expect-card strong{display:block;font-size:13px}
 .expect-card small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
@@ -165,11 +165,62 @@ body.lang-en .switcher{justify-content:flex-start}
 .card p + p{margin-top:10px}
 
 .panel section{margin-bottom:6px}
-.note{text-align:center;margin:26px 0 0;padding:20px;background:linear-gradient(135deg,#fff0cc,#fcdcb2);font-size:14px}
+.note{text-align:center;margin:26px 0 0;padding:20px;background:linear-gradient(135deg,var(--tint1),var(--tint2));font-size:14px}
 .divider{height:1px;background:var(--line);margin:30px 0}
 footer{text-align:center;padding-top:20px}
 footer strong{display:block;font-size:14px}
 footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
+
+
+/* ===== TRIP IDENTITIES (each trip has its own palette) ===== */
+body.trip-t1{--sand:#f3f1f9;--card:#fbfaff;--line:#dcd8ee;--dusk:#1b2147;--dusk-d:#0f1330;--ink:#1d1b33;--muted:#6a6890;--gold:#f1d58c;--amber:#d9a441;--time:#3a3f86;--tint1:#e9e6f6;--tint2:#f6e8c8}
+body.trip-t2{--sand:#f1f4f8;--card:#fafcfe;--line:#d5dde8;--dusk:#16233f;--dusk-d:#0c1528;--ink:#14203a;--muted:#5f6f8a;--gold:#cfd9e8;--amber:#8fa6c9;--time:#2d4a7a;--tint1:#e3eaf4;--tint2:#f3ecd2}
+body.trip-t3{--sand:#fdf3e4;--card:#fffaf1;--line:#f0d3ae;--dusk:#7a3418;--dusk-d:#5e2810;--ink:#3a1f10;--muted:#9a6a4a;--gold:#f6c471;--amber:#e07a2f;--time:#a4461b;--tint1:#ffe7c2;--tint2:#f9c6a0}
+body.trip-t4{--sand:#f6f1e8;--card:#fffdf9;--line:#e3d6bd;--dusk:#3b2a1e;--dusk-d:#24170e;--ink:#2b1f16;--muted:#7a6a55;--gold:#d8b45e;--amber:#b8892c;--time:#6b4a1a;--tint1:#f3e8cf;--tint2:#ead7a8}
+
+/* T1 hero: indigo sky + gold sparkles */
+.panel[data-trip="t1"] .hero.night{border-color:#262a6b;
+  background:
+    radial-gradient(2px 2px at 22px 30px,#f6d98a,transparent),
+    radial-gradient(1.4px 1.4px at 80px 96px,#fff,transparent),
+    radial-gradient(2px 2px at 130px 50px,#f6d98a,transparent),
+    radial-gradient(1.4px 1.4px at 170px 120px,#fff,transparent),
+    linear-gradient(180deg,#0f1330 0%,#262a6b 58%,#5b4a7e 100%);
+  background-size:140px 150px,170px 160px,200px 140px,230px 180px,100% 100%}
+.panel[data-trip="t1"] .hero.night::after{background:#161840;box-shadow:0 -14px 0 -4px #2a2c68}
+
+/* T1 fireworks (light, decorative) */
+.fireworks{position:absolute;inset:0;z-index:0;pointer-events:none;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzIwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+PGxpbmUgeDE9IjMwOS4wIiB5MT0iOTIuMCIgeDI9IjM0Ni4wIiB5Mj0iOTIuMCIgc3Ryb2tlPSIjZjZkOThhIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMzUwLjAiIGN5PSI5Mi4wIiByPSIxLjgiIGZpbGw9IiNmNmQ5OGEiLz48bGluZSB4MT0iMzA4LjMiIHkxPSI5NS40IiB4Mj0iMzMxLjkiIHkyPSIxMDUuMiIgc3Ryb2tlPSIjZjZkOThhIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMzM1LjYiIGN5PSIxMDYuNyIgcj0iMS44IiBmaWxsPSIjZjZkOThhIi8+PGxpbmUgeDE9IjMwNi40IiB5MT0iOTguNCIgeDI9IjMzMi41IiB5Mj0iMTI0LjUiIHN0cm9rZT0iI2Y2ZDk4YSIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjMzNS40IiBjeT0iMTI3LjQiIHI9IjEuOCIgZmlsbD0iI2Y2ZDk4YSIvPjxsaW5lIHgxPSIzMDMuNCIgeTE9IjEwMC4zIiB4Mj0iMzEzLjIiIHkyPSIxMjMuOSIgc3Ryb2tlPSIjZjZkOThhIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMzE0LjciIGN5PSIxMjcuNiIgcj0iMS44IiBmaWxsPSIjZjZkOThhIi8+PGxpbmUgeDE9IjMwMC4wIiB5MT0iMTAxLjAiIHgyPSIzMDAuMCIgeTI9IjEzOC4wIiBzdHJva2U9IiNmNmQ5OGEiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIzMDAuMCIgY3k9IjE0Mi4wIiByPSIxLjgiIGZpbGw9IiNmNmQ5OGEiLz48bGluZSB4MT0iMjk2LjYiIHkxPSIxMDAuMyIgeDI9IjI4Ni44IiB5Mj0iMTIzLjkiIHN0cm9rZT0iI2Y2ZDk4YSIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjI4NS4zIiBjeT0iMTI3LjYiIHI9IjEuOCIgZmlsbD0iI2Y2ZDk4YSIvPjxsaW5lIHgxPSIyOTMuNiIgeTE9Ijk4LjQiIHgyPSIyNjcuNSIgeTI9IjEyNC41IiBzdHJva2U9IiNmNmQ5OGEiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIyNjQuNiIgY3k9IjEyNy40IiByPSIxLjgiIGZpbGw9IiNmNmQ5OGEiLz48bGluZSB4MT0iMjkxLjciIHkxPSI5NS40IiB4Mj0iMjY4LjEiIHkyPSIxMDUuMiIgc3Ryb2tlPSIjZjZkOThhIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMjY0LjQiIGN5PSIxMDYuNyIgcj0iMS44IiBmaWxsPSIjZjZkOThhIi8+PGxpbmUgeDE9IjI5MS4wIiB5MT0iOTIuMCIgeDI9IjI1NC4wIiB5Mj0iOTIuMCIgc3Ryb2tlPSIjZjZkOThhIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMjUwLjAiIGN5PSI5Mi4wIiByPSIxLjgiIGZpbGw9IiNmNmQ5OGEiLz48bGluZSB4MT0iMjkxLjciIHkxPSI4OC42IiB4Mj0iMjY4LjEiIHkyPSI3OC44IiBzdHJva2U9IiNmNmQ5OGEiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIyNjQuNCIgY3k9Ijc3LjMiIHI9IjEuOCIgZmlsbD0iI2Y2ZDk4YSIvPjxsaW5lIHgxPSIyOTMuNiIgeTE9Ijg1LjYiIHgyPSIyNjcuNSIgeTI9IjU5LjUiIHN0cm9rZT0iI2Y2ZDk4YSIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjI2NC42IiBjeT0iNTYuNiIgcj0iMS44IiBmaWxsPSIjZjZkOThhIi8+PGxpbmUgeDE9IjI5Ni42IiB5MT0iODMuNyIgeDI9IjI4Ni44IiB5Mj0iNjAuMSIgc3Ryb2tlPSIjZjZkOThhIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMjg1LjMiIGN5PSI1Ni40IiByPSIxLjgiIGZpbGw9IiNmNmQ5OGEiLz48bGluZSB4MT0iMzAwLjAiIHkxPSI4My4wIiB4Mj0iMzAwLjAiIHkyPSI0Ni4wIiBzdHJva2U9IiNmNmQ5OGEiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIzMDAuMCIgY3k9IjQyLjAiIHI9IjEuOCIgZmlsbD0iI2Y2ZDk4YSIvPjxsaW5lIHgxPSIzMDMuNCIgeTE9IjgzLjciIHgyPSIzMTMuMiIgeTI9IjYwLjEiIHN0cm9rZT0iI2Y2ZDk4YSIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjMxNC43IiBjeT0iNTYuNCIgcj0iMS44IiBmaWxsPSIjZjZkOThhIi8+PGxpbmUgeDE9IjMwNi40IiB5MT0iODUuNiIgeDI9IjMzMi41IiB5Mj0iNTkuNSIgc3Ryb2tlPSIjZjZkOThhIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMzM1LjQiIGN5PSI1Ni42IiByPSIxLjgiIGZpbGw9IiNmNmQ5OGEiLz48bGluZSB4MT0iMzA4LjMiIHkxPSI4OC42IiB4Mj0iMzMxLjkiIHkyPSI3OC44IiBzdHJva2U9IiNmNmQ5OGEiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIzMzUuNiIgY3k9Ijc3LjMiIHI9IjEuOCIgZmlsbD0iI2Y2ZDk4YSIvPjxjaXJjbGUgY3g9IjMwMCIgY3k9IjkyIiByPSIzIiBmaWxsPSIjZjZkOThhIi8+PGxpbmUgeDE9IjEwMC4wIiB5MT0iMTUwLjAiIHgyPSIxMjguMCIgeTI9IjE1MC4wIiBzdHJva2U9IiM5ZWMwZmYiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxMzIuMCIgY3k9IjE1MC4wIiByPSIxLjgiIGZpbGw9IiM5ZWMwZmYiLz48bGluZSB4MT0iOTkuMiIgeTE9IjE1My41IiB4Mj0iMTE2LjMiIHkyPSIxNjEuNyIgc3Ryb2tlPSIjOWVjMGZmIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTE5LjkiIGN5PSIxNjMuNSIgcj0iMS44IiBmaWxsPSIjOWVjMGZmIi8+PGxpbmUgeDE9Ijk3LjAiIHkxPSIxNTYuMyIgeDI9IjExNC40IiB5Mj0iMTc4LjEiIHN0cm9rZT0iIzllYzBmZiIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjExNi45IiBjeT0iMTgxLjMiIHI9IjEuOCIgZmlsbD0iIzllYzBmZiIvPjxsaW5lIHgxPSI5My44IiB5MT0iMTU3LjgiIHgyPSI5OC4wIiB5Mj0iMTc2LjMiIHN0cm9rZT0iIzllYzBmZiIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9Ijk4LjkiIGN5PSIxODAuMiIgcj0iMS44IiBmaWxsPSIjOWVjMGZmIi8+PGxpbmUgeDE9IjkwLjIiIHkxPSIxNTcuOCIgeDI9Ijg0LjAiIHkyPSIxODUuMSIgc3Ryb2tlPSIjOWVjMGZmIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iODMuMSIgY3k9IjE4OS4wIiByPSIxLjgiIGZpbGw9IiM5ZWMwZmYiLz48bGluZSB4MT0iODcuMCIgeTE9IjE1Ni4zIiB4Mj0iNzUuMiIgeTI9IjE3MS4xIiBzdHJva2U9IiM5ZWMwZmYiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI3Mi43IiBjeT0iMTc0LjIiIHI9IjEuOCIgZmlsbD0iIzllYzBmZiIvPjxsaW5lIHgxPSI4NC44IiB5MT0iMTUzLjUiIHgyPSI1OS42IiB5Mj0iMTY1LjYiIHN0cm9rZT0iIzllYzBmZiIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjU2LjAiIGN5PSIxNjcuNCIgcj0iMS44IiBmaWxsPSIjOWVjMGZmIi8+PGxpbmUgeDE9Ijg0LjAiIHkxPSIxNTAuMCIgeDI9IjY1LjAiIHkyPSIxNTAuMCIgc3Ryb2tlPSIjOWVjMGZmIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iNjEuMCIgY3k9IjE1MC4wIiByPSIxLjgiIGZpbGw9IiM5ZWMwZmYiLz48bGluZSB4MT0iODQuOCIgeTE9IjE0Ni41IiB4Mj0iNTkuNiIgeTI9IjEzNC40IiBzdHJva2U9IiM5ZWMwZmYiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI1Ni4wIiBjeT0iMTMyLjYiIHI9IjEuOCIgZmlsbD0iIzllYzBmZiIvPjxsaW5lIHgxPSI4Ny4wIiB5MT0iMTQzLjciIHgyPSI3NS4yIiB5Mj0iMTI4LjkiIHN0cm9rZT0iIzllYzBmZiIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjcyLjciIGN5PSIxMjUuOCIgcj0iMS44IiBmaWxsPSIjOWVjMGZmIi8+PGxpbmUgeDE9IjkwLjIiIHkxPSIxNDIuMiIgeDI9Ijg0LjAiIHkyPSIxMTQuOSIgc3Ryb2tlPSIjOWVjMGZmIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iODMuMSIgY3k9IjExMS4wIiByPSIxLjgiIGZpbGw9IiM5ZWMwZmYiLz48bGluZSB4MT0iOTMuOCIgeTE9IjE0Mi4yIiB4Mj0iOTguMCIgeTI9IjEyMy43IiBzdHJva2U9IiM5ZWMwZmYiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI5OC45IiBjeT0iMTE5LjgiIHI9IjEuOCIgZmlsbD0iIzllYzBmZiIvPjxsaW5lIHgxPSI5Ny4wIiB5MT0iMTQzLjciIHgyPSIxMTQuNCIgeTI9IjEyMS45IiBzdHJva2U9IiM5ZWMwZmYiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxMTYuOSIgY3k9IjExOC43IiByPSIxLjgiIGZpbGw9IiM5ZWMwZmYiLz48bGluZSB4MT0iOTkuMiIgeTE9IjE0Ni41IiB4Mj0iMTE2LjMiIHkyPSIxMzguMyIgc3Ryb2tlPSIjOWVjMGZmIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTE5LjkiIGN5PSIxMzYuNSIgcj0iMS44IiBmaWxsPSIjOWVjMGZmIi8+PGNpcmNsZSBjeD0iOTIiIGN5PSIxNTAiIHI9IjMiIGZpbGw9IiM5ZWMwZmYiLz48bGluZSB4MT0iMzQyLjAiIHkxPSIyMzIuMCIgeDI9IjM2NS4wIiB5Mj0iMjMyLjAiIHN0cm9rZT0iI2Y3YThjNCIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjM2OS4wIiBjeT0iMjMyLjAiIHI9IjEuOCIgZmlsbD0iI2Y3YThjNCIvPjxsaW5lIHgxPSIzNDEuMSIgeTE9IjIzNS41IiB4Mj0iMzU0LjUiIHkyPSIyNDMuMiIgc3Ryb2tlPSIjZjdhOGM0IiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMzU3LjkiIGN5PSIyNDUuMiIgcj0iMS44IiBmaWxsPSIjZjdhOGM0Ii8+PGxpbmUgeDE9IjMzOC41IiB5MT0iMjM4LjEiIHgyPSIzNTAuMCIgeTI9IjI1OC4wIiBzdHJva2U9IiNmN2E4YzQiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIzNTIuMCIgY3k9IjI2MS40IiByPSIxLjgiIGZpbGw9IiNmN2E4YzQiLz48bGluZSB4MT0iMzM1LjAiIHkxPSIyMzkuMCIgeDI9IjMzNS4wIiB5Mj0iMjU0LjUiIHN0cm9rZT0iI2Y3YThjNCIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjMzNS4wIiBjeT0iMjU4LjUiIHI9IjEuOCIgZmlsbD0iI2Y3YThjNCIvPjxsaW5lIHgxPSIzMzEuNSIgeTE9IjIzOC4xIiB4Mj0iMzIwLjAiIHkyPSIyNTguMCIgc3Ryb2tlPSIjZjdhOGM0IiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMzE4LjAiIGN5PSIyNjEuNCIgcj0iMS44IiBmaWxsPSIjZjdhOGM0Ii8+PGxpbmUgeDE9IjMyOC45IiB5MT0iMjM1LjUiIHgyPSIzMTUuNSIgeTI9IjI0My4yIiBzdHJva2U9IiNmN2E4YzQiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIzMTIuMSIgY3k9IjI0NS4yIiByPSIxLjgiIGZpbGw9IiNmN2E4YzQiLz48bGluZSB4MT0iMzI4LjAiIHkxPSIyMzIuMCIgeDI9IjMwNS4wIiB5Mj0iMjMyLjAiIHN0cm9rZT0iI2Y3YThjNCIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjMwMS4wIiBjeT0iMjMyLjAiIHI9IjEuOCIgZmlsbD0iI2Y3YThjNCIvPjxsaW5lIHgxPSIzMjguOSIgeTE9IjIyOC41IiB4Mj0iMzE1LjUiIHkyPSIyMjAuOCIgc3Ryb2tlPSIjZjdhOGM0IiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMzEyLjEiIGN5PSIyMTguOCIgcj0iMS44IiBmaWxsPSIjZjdhOGM0Ii8+PGxpbmUgeDE9IjMzMS41IiB5MT0iMjI1LjkiIHgyPSIzMjAuMCIgeTI9IjIwNi4wIiBzdHJva2U9IiNmN2E4YzQiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIzMTguMCIgY3k9IjIwMi42IiByPSIxLjgiIGZpbGw9IiNmN2E4YzQiLz48bGluZSB4MT0iMzM1LjAiIHkxPSIyMjUuMCIgeDI9IjMzNS4wIiB5Mj0iMjA5LjUiIHN0cm9rZT0iI2Y3YThjNCIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjMzNS4wIiBjeT0iMjA1LjUiIHI9IjEuOCIgZmlsbD0iI2Y3YThjNCIvPjxsaW5lIHgxPSIzMzguNSIgeTE9IjIyNS45IiB4Mj0iMzUwLjAiIHkyPSIyMDYuMCIgc3Ryb2tlPSIjZjdhOGM0IiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMzUyLjAiIGN5PSIyMDIuNiIgcj0iMS44IiBmaWxsPSIjZjdhOGM0Ii8+PGxpbmUgeDE9IjM0MS4xIiB5MT0iMjI4LjUiIHgyPSIzNTQuNSIgeTI9IjIyMC44IiBzdHJva2U9IiNmN2E4YzQiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIzNTcuOSIgY3k9IjIxOC44IiByPSIxLjgiIGZpbGw9IiNmN2E4YzQiLz48Y2lyY2xlIGN4PSIzMzUiIGN5PSIyMzIiIHI9IjMiIGZpbGw9IiNmN2E4YzQiLz48bGluZSB4MT0iMTc0LjAiIHkxPSI1OC4wIiB4Mj0iMTkyLjAiIHkyPSI1OC4wIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxOTYuMCIgY3k9IjU4LjAiIHI9IjEuOCIgZmlsbD0iI2ZmZmZmZiIvPjxsaW5lIHgxPSIxNzIuOSIgeTE9IjYxLjUiIHgyPSIxODIuNiIgeTI9IjY4LjYiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE4NS44IiBjeT0iNzAuOSIgcj0iMS44IiBmaWxsPSIjZmZmZmZmIi8+PGxpbmUgeDE9IjE2OS45IiB5MT0iNjMuNyIgeDI9IjE3NS40IiB5Mj0iODAuOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTc2LjciIGN5PSI4NC42IiByPSIxLjgiIGZpbGw9IiNmZmZmZmYiLz48bGluZSB4MT0iMTY2LjEiIHkxPSI2My43IiB4Mj0iMTYyLjQiIHkyPSI3NS4xIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxNjEuMiIgY3k9Ijc4LjkiIHI9IjEuOCIgZmlsbD0iI2ZmZmZmZiIvPjxsaW5lIHgxPSIxNjMuMSIgeTE9IjYxLjUiIHgyPSIxNDguNiIgeTI9IjcyLjEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE0NS4zIiBjeT0iNzQuNSIgcj0iMS44IiBmaWxsPSIjZmZmZmZmIi8+PGxpbmUgeDE9IjE2Mi4wIiB5MT0iNTguMCIgeDI9IjE1MC4wIiB5Mj0iNTguMCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTQ2LjAiIGN5PSI1OC4wIiByPSIxLjgiIGZpbGw9IiNmZmZmZmYiLz48bGluZSB4MT0iMTYzLjEiIHkxPSI1NC41IiB4Mj0iMTQ4LjYiIHkyPSI0My45IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxNDUuMyIgY3k9IjQxLjUiIHI9IjEuOCIgZmlsbD0iI2ZmZmZmZiIvPjxsaW5lIHgxPSIxNjYuMSIgeTE9IjUyLjMiIHgyPSIxNjIuNCIgeTI9IjQwLjkiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE2MS4yIiBjeT0iMzcuMSIgcj0iMS44IiBmaWxsPSIjZmZmZmZmIi8+PGxpbmUgeDE9IjE2OS45IiB5MT0iNTIuMyIgeDI9IjE3NS40IiB5Mj0iMzUuMiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTc2LjciIGN5PSIzMS40IiByPSIxLjgiIGZpbGw9IiNmZmZmZmYiLz48bGluZSB4MT0iMTcyLjkiIHkxPSI1NC41IiB4Mj0iMTgyLjYiIHkyPSI0Ny40IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxODUuOCIgY3k9IjQ1LjEiIHI9IjEuOCIgZmlsbD0iI2ZmZmZmZiIvPjxjaXJjbGUgY3g9IjE2OCIgY3k9IjU4IiByPSIzIiBmaWxsPSIjZmZmZmZmIi8+PGNpcmNsZSBjeD0iNDAiIGN5PSI2MCIgcj0iMS44IiBmaWxsPSIjZjZkOThhIi8+PGNpcmNsZSBjeD0iMjEwIiBjeT0iMTMwIiByPSIxLjgiIGZpbGw9IiNmNmQ5OGEiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSIyMDAiIHI9IjEuOCIgZmlsbD0iI2Y2ZDk4YSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iMjUwIiByPSIxLjgiIGZpbGw9IiNmNmQ5OGEiLz48Y2lyY2xlIGN4PSIzNzAiIGN5PSIxNjAiIHI9IjEuOCIgZmlsbD0iI2Y2ZDk4YSIvPjwvc3ZnPg==) center/cover no-repeat;opacity:.55;animation:fwPulse 5s ease-in-out infinite alternate}
+@keyframes fwPulse{from{opacity:.3}to{opacity:.65}}
+@media (prefers-reduced-motion:reduce){.fireworks{animation:none}}
+
+/* T2 hero: deep blue sky + silver moon */
+.hero.supermoon{border-color:#1b2f5c;
+  background:
+    radial-gradient(1.6px 1.6px at 18px 26px,#fff,transparent),
+    radial-gradient(1.2px 1.2px at 70px 90px,#dbe6ff,transparent),
+    radial-gradient(1.8px 1.8px at 120px 44px,#fff,transparent),
+    radial-gradient(1.2px 1.2px at 150px 130px,#fff,transparent),
+    linear-gradient(180deg,#0b1530 0%,#1b2f5c 55%,#5a7aa8 100%);
+  background-size:140px 150px,170px 160px,200px 140px,230px 180px,100% 100%}
+.hero.supermoon::after{background:#101a33;box-shadow:0 -14px 0 -4px #1d2f57}
+.hero.supermoon .eyebrow,.hero.supermoon h1 span{color:#d6e2f7}
+.hero.supermoon .daytag{color:#c4d3ec}
+
+/* T3 hero: dunes */
+.panel[data-trip="t3"] .hero.sunset{background:linear-gradient(180deg,#fff1d2 0%,#f8c37f 50%,#e8895a 100%);border-color:#efb98a}
+.panel[data-trip="t3"] .hero.sunset::before{background:#ffd98a;box-shadow:0 0 70px 20px rgba(255,205,120,.55)}
+.panel[data-trip="t3"] .hero.sunset::after{background:#c9693a;box-shadow:0 -14px 0 -4px #dd8350}
+.panel[data-trip="t3"] .hero.sunset h1{color:#5e2810}
+
+/* T4 hero: formal brown + gold */
+.hero.corporate{padding:46px 24px 56px;color:#fff3dc;border:1px solid #4a3020;
+  background:
+    repeating-linear-gradient(135deg,rgba(247,214,138,.08) 0 2px,transparent 2px 18px),
+    linear-gradient(160deg,#24170e 0%,#4a3020 60%,#7a5a2c 100%)}
+.hero.corporate .eyebrow{color:#e9cd8a}
+.hero.corporate h1{color:#fff3dc}
+.hero.corporate h1 span{color:#e9cd8a}
 
 @media(max-width:420px){
   .wrap{padding:18px 15px 50px}
@@ -180,8 +231,6 @@ footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
   .hero h1{font-size:28px}
   .hero h1 span{font-size:16px}
   .lede{font-size:14px}
-  .quick-actions{gap:8px}
-  .quick-btn{min-height:54px;font-size:13px}
   .card{padding:20px 16px}
 }
 </style>
@@ -218,7 +267,7 @@ footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
   </div></div>
 
   <section>
-    <div class="section-title"><h2>اختر رحلتك</h2><p>ثلاث رحلات، ولكل رحلة صفحتها</p></div>
+    <div class="section-title"><h2>اختر رحلتك</h2></div>
 
     <a class="trip-card" href="#t1">
       <span class="trip-top night"></span>
@@ -289,7 +338,7 @@ footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
   </div></div>
 
   <section>
-    <div class="section-title"><h2>Choose Your Trip</h2><p>Three trips, each with its own page</p></div>
+    <div class="section-title"><h2>Choose Your Trip</h2></div>
 
     <a class="trip-card" href="#t1">
       <span class="trip-top night"></span>
@@ -358,17 +407,12 @@ footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
 <!-- T1 · ARABIC -->
 <div class="panel" data-lang="ar" data-trip="t1">
 
-  <div class="hero night"><div class="hero-content">
+  <div class="hero night"><div class="fireworks" aria-hidden="true"></div><div class="hero-content">
     <div class="eyebrow">مخيم أمالي</div>
     <h1>أمالي البرية<span>ليلة رأس السنة</span></h1>
     <p class="daytag">يوم الخميس</p>
     <p class="lede">جاهزين لليلة رأس السنة تحت القمر والنجوم؟ 🌙✨<br>جلسات وأجواء ما تنسى، جهزوا نفسكم والباقي علينا!</p>
   </div></div>
-
-  <div class="quick-actions">
-    <a class="quick-btn" href="https://maps.app.goo.gl/1icqnGUTizbwrccr9" target="_blank" rel="noopener">📍 موقع التجمع</a>
-    <a class="quick-btn" href="https://maps.app.goo.gl/SLqce3gPj3UXoju39" target="_blank" rel="noopener">📍 موقع المخيم</a>
-  </div>
 
   <section>
     <div class="section-title"><h2>🚌 للمشتركين في الباص</h2><p>نقطة التجمع هي نقطة انطلاق الباص</p></div>
@@ -398,12 +442,12 @@ footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
   </section>
 
   <section>
-    <div class="section-title"><h2>✨ وش ننتظركم فيه؟</h2><p>ليلة مليانة أجواء وفعاليات</p></div>
+    <div class="section-title"><h2>✨ أبرز ما ينتظركم</h2><p>ليلة رأس السنة بأجوائها</p></div>
     <div class="expectations">
-      <div class="expect-card"><span class="emoji">🔥</span><strong>جلسة وشبّة نار تحت النجوم</strong></div>
-      <div class="expect-card"><span class="emoji">🏕️</span><strong>أجواء تخييم خلابة</strong></div>
-      <div class="expect-card"><span class="emoji">🐪</span><strong>أنشطة وتجارب</strong></div>
-      <div class="expect-card"><span class="emoji">🎲</span><strong>بورد قيم</strong></div>
+      <div class="expect-card"><span class="emoji">⏳</span><strong>العد التنازلي</strong></div>
+      <div class="expect-card"><span class="emoji">🎧</span><strong>دي جي</strong></div>
+      <div class="expect-card"><span class="emoji">🎸</span><strong>فرقة موسيقية</strong></div>
+      <div class="expect-card"><span class="emoji">🎆</span><strong>فعاليات رأس السنة</strong></div>
     </div>
   </section>
 
@@ -417,17 +461,12 @@ footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
 <!-- T1 · ENGLISH -->
 <div class="panel" data-lang="en" data-trip="t1" style="display:none">
 
-  <div class="hero night"><div class="hero-content">
+  <div class="hero night"><div class="fireworks" aria-hidden="true"></div><div class="hero-content">
     <div class="eyebrow">AMALY CAMP</div>
     <h1>Amaly Camp<span>New Year's Eve Night</span></h1>
     <p class="daytag">Thursday</p>
     <p class="lede">Ready for New Year's Eve under the moon and stars? 🌙✨<br>Campfire, great vibes and unforgettable moments. Get ready — we've got the rest!</p>
   </div></div>
-
-  <div class="quick-actions">
-    <a class="quick-btn" href="https://maps.app.goo.gl/1icqnGUTizbwrccr9" target="_blank" rel="noopener">📍 Meeting Point</a>
-    <a class="quick-btn" href="https://maps.app.goo.gl/SLqce3gPj3UXoju39" target="_blank" rel="noopener">📍 Camp Location</a>
-  </div>
 
   <section>
     <div class="section-title"><h2>🚌 For Bus Guests</h2><p>The meeting point is also the bus departure point</p></div>
@@ -457,12 +496,12 @@ footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
   </section>
 
   <section>
-    <div class="section-title"><h2>✨ What to Expect</h2><p>A night full of vibes and activities</p></div>
+    <div class="section-title"><h2>✨ Night Highlights</h2><p>New Year's Eve, the Amaly way</p></div>
     <div class="expectations">
-      <div class="expect-card"><span class="emoji">🔥</span><strong>Campfire Under the Stars</strong></div>
-      <div class="expect-card"><span class="emoji">🏕️</span><strong>Stunning Camp Vibes</strong></div>
-      <div class="expect-card"><span class="emoji">🐪</span><strong>Activities</strong></div>
-      <div class="expect-card"><span class="emoji">🎲</span><strong>Board Games</strong></div>
+      <div class="expect-card"><span class="emoji">⏳</span><strong>Countdown</strong></div>
+      <div class="expect-card"><span class="emoji">🎧</span><strong>DJ</strong></div>
+      <div class="expect-card"><span class="emoji">🎸</span><strong>Live Band</strong></div>
+      <div class="expect-card"><span class="emoji">🎆</span><strong>New Year's Eve Activities</strong></div>
     </div>
   </section>
 
@@ -487,10 +526,6 @@ footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
     <p class="daytag">يوم الخميس</p>
     <p class="lede">جاهزين لموعد مع القمر العملاق؟ 🌙✨<br>كشتة وسمرة وأجواء ما تنسى، جهزوا نفسكم والباقي علينا!</p>
   </div></div>
-
-  <div class="quick-actions single">
-    <a class="quick-btn" href="https://maps.app.goo.gl/SLqce3gPj3UXoju39" target="_blank" rel="noopener">📍 موقع المخيم</a>
-  </div>
 
   <section>
     <div class="section-title"><h2>🏕️ التوجه إلى المخيم</h2><p>لا توجد نقطة تجمع، التوجه مباشرةً إلى مخيم أمالي</p></div>
@@ -532,10 +567,6 @@ footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
     <p class="lede">Ready for a date with the Supermoon? 🌙✨<br>Camping, good company and unforgettable moments. Get ready — we've got the rest!</p>
   </div></div>
 
-  <div class="quick-actions single">
-    <a class="quick-btn" href="https://maps.app.goo.gl/SLqce3gPj3UXoju39" target="_blank" rel="noopener">📍 Camp Location</a>
-  </div>
-
   <section>
     <div class="section-title"><h2>🏕️ Head to the Camp</h2><p>No meeting point, head directly to Amaly Camp</p></div>
     <div class="card">
@@ -576,15 +607,10 @@ footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
 
   <div class="hero sunset"><div class="hero-content">
     <div class="eyebrow">مخيم أمالي</div>
-    <h1>أمالي البرية</h1>
+    <h1>أمالي البرية<span>مغامرة رمال نجد</span></h1>
     <p class="daytag">يوم الجمعة</p>
     <p class="lede">جاهزين لبرنامج برّي تحت سماء الصحراء؟ 🌅<br>غروب ذهبي وأجواء ما تنسى، جهزوا نفسكم والباقي علينا!</p>
   </div></div>
-
-  <div class="quick-actions">
-    <a class="quick-btn" href="https://maps.app.goo.gl/1icqnGUTizbwrccr9" target="_blank" rel="noopener">📍 موقع التجمع</a>
-    <a class="quick-btn" href="https://maps.app.goo.gl/jRjPRwZmNEaV9Xyj9" target="_blank" rel="noopener">📍 موقع المخيم</a>
-  </div>
 
   <section>
     <div class="section-title"><h2>🚌 للمشتركين في الباص</h2><p>نقطة التجمع هي نقطة انطلاق الباص</p></div>
@@ -638,15 +664,10 @@ footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
 
   <div class="hero sunset"><div class="hero-content">
     <div class="eyebrow">AMALY CAMP</div>
-    <h1>Amaly Camp</h1>
+    <h1>Amaly Camp<span>Najd Dune Adventure</span></h1>
     <p class="daytag">Friday</p>
     <p class="lede">Ready for a wild day under the desert sky? 🌅<br>Golden sunset, unforgettable moments. Get ready — we've got the rest!</p>
   </div></div>
-
-  <div class="quick-actions">
-    <a class="quick-btn" href="https://maps.app.goo.gl/1icqnGUTizbwrccr9" target="_blank" rel="noopener">📍 Meeting Point</a>
-    <a class="quick-btn" href="https://maps.app.goo.gl/jRjPRwZmNEaV9Xyj9" target="_blank" rel="noopener">📍 Camp Location</a>
-  </div>
 
   <section>
     <div class="section-title"><h2>🚌 For Bus Guests</h2><p>The meeting point is also the bus departure point</p></div>
@@ -703,7 +724,7 @@ footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
 <!-- T4 · ARABIC -->
 <div class="panel" data-lang="ar" data-trip="t4" style="display:none">
 
-  <div class="hero night"><div class="hero-content">
+  <div class="hero corporate"><div class="hero-content">
     <div class="eyebrow">مخيم أمالي</div>
     <h1>أمالي البرية<span>رحلة الشركات</span></h1>
   </div></div>
@@ -724,7 +745,7 @@ footer p{margin:3px 0 0;color:var(--muted);font-size:11px}
 <!-- T4 · ENGLISH -->
 <div class="panel" data-lang="en" data-trip="t4" style="display:none">
 
-  <div class="hero night"><div class="hero-content">
+  <div class="hero corporate"><div class="hero-content">
     <div class="eyebrow">AMALY CAMP</div>
     <h1>Amaly Camp<span>Corporate Trip</span></h1>
   </div></div>
@@ -835,7 +856,7 @@ function routeFromHash(){
 
 function render(){
   var lang=state.lang, trip=state.trip;
-  document.body.className='lang-'+lang;
+  document.body.className='lang-'+lang+' trip-'+trip;
   document.documentElement.setAttribute('lang',lang);
   document.documentElement.setAttribute('dir',lang==='ar'?'rtl':'ltr');
   document.querySelectorAll('.panel').forEach(function(p){
@@ -846,7 +867,7 @@ function render(){
   });
   document.getElementById('back').classList.toggle('show',trip!=='home');
   document.getElementById('brand').classList.toggle('show',trip==='home');
-  document.getElementById('thanks').classList.toggle('show',trip==='t1'||trip==='t2'||trip==='t3');
+  document.getElementById('thanks').classList.toggle('show',trip==='t2'||trip==='t3');
   document.getElementById('btn-en').classList.toggle('active',lang==='en');
   document.getElementById('btn-ar').classList.toggle('active',lang==='ar');
 }
