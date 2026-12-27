@@ -68,6 +68,9 @@ body.lang-en .switcher{justify-content:flex-start}
 .trip-meta li{font-size:13px;padding:3px 0}
 .trip-cta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;background:var(--dusk);color:#fff;font-size:13px;font-weight:600}
 
+/* رحلة مخفية من الرئيسية: لإظهارها احذف الكلمة trip-hidden من البطاقة */
+.trip-hidden{display:none!important}
+
 /* CONFIRMATION (corporate page) */
 .confirm{text-align:center;padding:34px 22px}
 .confirm-icon{width:64px;height:64px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;background:var(--gold);border-radius:50%;font-size:30px}
@@ -269,7 +272,7 @@ body.trip-t4{--sand:#f6f1e8;--card:#fffdf9;--line:#e3d6bd;--dusk:#3b2a1e;--dusk-
   <section>
     <div class="section-title"><h2>اختر رحلتك</h2></div>
 
-    <a class="trip-card" href="#t2">
+    <a class="trip-card trip-hidden" href="#t2">
       <span class="trip-top supermoon"></span>
       <div class="trip-body">
         <small class="trip-day">يوم الخميس</small>
@@ -340,7 +343,7 @@ body.trip-t4{--sand:#f6f1e8;--card:#fffdf9;--line:#e3d6bd;--dusk:#3b2a1e;--dusk-
   <section>
     <div class="section-title"><h2>Choose Your Trip</h2></div>
 
-    <a class="trip-card" href="#t2">
+    <a class="trip-card trip-hidden" href="#t2">
       <span class="trip-top supermoon"></span>
       <div class="trip-body">
         <small class="trip-day">Thursday</small>
